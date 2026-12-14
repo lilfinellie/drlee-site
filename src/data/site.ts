@@ -20,8 +20,24 @@ export const SITE = {
     // 換成你個人掛號頁的網址，病人就能一鍵直接掛你的號
     bookingUrl: 'https://www.chimei.org.tw/newindex/opd/opd.html',
   },
+  // 人工掛號專線（tel 用國際格式，手機點了可直接撥打）
+  phone: { display: '(06) 282-2577', tel: '+88662822577' },
   // 門診時間文字（首頁表格在 src/pages/index.astro 的「CLINIC」段落）
   clinicText: '週二上午・週二下午・單數週三夜診',
+  // 診間位置
+  rooms: {
+    building: '第二醫療大樓',
+    tueAm: '2 樓 第 39 診',
+    tuePm: '2 樓 第 33 診',
+    wedEve: '1 樓 第 1 診',
+  },
+  // Google 地圖
+  map: {
+    query: '奇美醫學中心 第二醫療大樓 台南市永康區中華路901號',
+  },
+  // 線上提問表單：到 formspree.io 用你的信箱建立表單後，把它給的網址貼在這裡
+  // 例如 'https://formspree.io/f/abcdwxyz'。留空時，表單會顯示「即將開放」。
+  qaEndpoint: '',
 };
 
 export const NAV = [

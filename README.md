@@ -6,7 +6,8 @@
 
 | 位置 | 內容 |
 |---|---|
-| `src/data/site.ts` | **網址、門診時間、掛號連結**：改這裡，全站一起更新 |
+| `src/data/site.ts` | **網址、門診時間、掛號連結、掛號專線、診間號碼、Q&A 表單網址**：改這裡，全站一起更新 |
+| `src/data/qa.ts` | 線上提問已公開回覆的問答 |
 | `src/pages/index.astro` | 首頁 |
 | `src/pages/pituitary.astro` | 腦下垂體 |
 | `src/pages/cervical-spine.astro` | 頸椎 |
@@ -18,6 +19,15 @@
 | `public/` | 照片、圖示放這裡 |
 
 頁面中淡金色底的 `<span class="tbd">` 是待你確認或補充的地方。搜尋 `tbd` 就能全部找到。
+
+## 線上提問（Q&A）表單
+
+1. 到 https://formspree.io 用你要收信的信箱註冊，建立一個新表單（New form）
+2. 複製它給你的網址（像 `https://formspree.io/f/abcdwxyz`），貼到 `src/data/site.ts` 的 `qaEndpoint`
+3. 第一次有人送出問題時，Formspree 會寄確認信給你，點確認後就會開始轉寄
+4. 要公開回覆某一題，就到 `src/data/qa.ts` 新增一組問答（記得去識別化）
+
+`qaEndpoint` 留空時，網站上的表單會顯示「即將開放」。
 
 ## 上線前要改的兩個地方
 

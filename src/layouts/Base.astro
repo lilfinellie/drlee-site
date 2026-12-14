@@ -59,6 +59,17 @@ const physician = {
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
+  <div class="util">
+    <div class="wrap">
+      <span class="site">{SITE.hospital.name}・{SITE.hospital.dept}</span>
+      <a class="tel" href={`tel:${SITE.phone.tel}`}><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="zh">人工掛號專線</span><span class="en">Booking line</span> {SITE.phone.display}</a>
+      <span class="links">
+        <a href={SITE.hospital.bookingUrl} target="_blank" rel="noopener"><span class="zh">網路掛號</span><span class="en">Book online</span> ↗</a>
+        <a href="/#qa"><span class="zh">線上提問</span><span class="en">Ask a question</span></a>
+        <a href="/#clinic"><span class="zh">門診與交通</span><span class="en">Clinic &amp; directions</span></a>
+      </span>
+    </div>
+  </div>
   <header class="top">
     <div class={`wrap ${bilingual ? '' : 'no-lang'}`}>
       <a class="brand" href="/">
@@ -84,7 +95,7 @@ const physician = {
     <div class="wrap">
       <p class="zh">本網站內容為一般衛教資訊，無法取代門診的個別評估與診斷。若有緊急狀況，請立即前往急診或撥打 119。</p>
       <p class="en">This site offers general health information and cannot replace an individual clinical assessment. In an emergency, call 119.</p>
-      <p>門診：{SITE.clinicText}｜{SITE.hospital.name} {SITE.hospital.dept}｜<a href={SITE.hospital.bookingUrl} target="_blank" rel="noopener">網路掛號 ↗</a></p>
+      <p>門診：{SITE.clinicText}｜{SITE.hospital.name} {SITE.hospital.dept}｜<a href={SITE.hospital.bookingUrl} target="_blank" rel="noopener">網路掛號 ↗</a>｜人工掛號專線 <a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a></p>
       <p>© {new Date().getFullYear()} 李瑤琳 醫師 · Chi Mei Medical Center</p>
     </div>
   </footer>

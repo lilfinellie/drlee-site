@@ -1,24 +1,27 @@
 
-/* Layout: an anatomy-atlas page. Calm ivory ground, navy ink, one brass accent reserved for the pituitary itself. */
+/* 配色：奶茶玫瑰（2026-12 改版）。溫暖的奶茶底、深可可色文字、玫瑰紅點綴。 */
 :root{
-  --paper:#F3F4F1;
-  --paper-2:#E9ECE8;
-  --ink:#14223A;
-  --ink-2:#3C4A60;
-  --muted:#667184;
-  --line:#D3D8D3;
-  --accent:#9A6A26;
-  --accent-soft:#F0E4CF;
-  --card:#FBFBF9;
+  --paper:#F7F2EE;
+  --paper-2:#EEE5DE;
+  --ink:#3B2F2C;
+  --ink-2:#5A4B46;
+  --muted:#75655F;
+  --line:#E1D5CD;
+  --line-2:#C9B8AE;
+  --accent:#9A5A52;
+  --accent-soft:#F2E1DB;
+  --accent-ink:#7A433C;
+  --on-ink-2:#D9CBC4;
+  --card:#FDFAF8;
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --latin:"Newsreader",Georgia,serif;
   --w:1120px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0F1626;--paper-2:#16203A;--ink:#E6E9EE;--ink-2:#C2C9D4;--muted:#94A0B2;--line:#2A3650;--accent:#D7A75A;--accent-soft:#2E2818;--card:#131C30;color-scheme:dark}}
+  --paper:#1E1816;--paper-2:#271F1C;--ink:#F1E8E3;--ink-2:#D8CCC6;--muted:#AE9F98;--line:#3D322E;--line-2:#56463F;--accent:#E3A79E;--accent-soft:#3A2724;--accent-ink:#F0BDB5;--on-ink-2:#5A4B46;--card:#241D1A;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#0F1626;--paper-2:#16203A;--ink:#E6E9EE;--ink-2:#C2C9D4;--muted:#94A0B2;--line:#2A3650;--accent:#D7A75A;--accent-soft:#2E2818;--card:#131C30;color-scheme:dark}
+  --paper:#1E1816;--paper-2:#271F1C;--ink:#F1E8E3;--ink-2:#D8CCC6;--muted:#AE9F98;--line:#3D322E;--line-2:#56463F;--accent:#E3A79E;--accent-soft:#3A2724;--accent-ink:#F0BDB5;--on-ink-2:#5A4B46;--card:#241D1A;color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -258,3 +261,72 @@ img.photo{max-width:300px;aspect-ratio:auto;border-radius:10px}
 .press .t{font-size:15px;color:var(--ink)}
 .press a:hover .t{color:var(--accent)}
 .press .m{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+
+/* ───── 2026-12 改版新增 ───── */
+/* 頂部資訊列 */
+.util{background:var(--ink);color:var(--on-ink-2);font-size:13.5px}
+.util .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:40px;padding-block:4px}
+.util a{color:var(--on-ink-2);text-decoration:none}
+.util a:hover{color:var(--paper)}
+.util .tel{color:var(--paper);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.util .links{margin-left:auto;display:flex;gap:18px}
+@media (max-width:640px){.util .site{display:none}.util .links{margin-left:0}}
+/* 快速入口 */
+.quick{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.quick a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-width:0}
+.quick a:hover{border-color:var(--accent)}
+.quick .k{font-family:var(--latin);font-style:italic;font-size:14px;color:var(--accent)}
+.quick b{font-family:var(--serif);font-size:18px}
+.quick span:last-child{font-size:13.5px;color:var(--ink-2)}
+.quick a.call{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.quick a.call .k,.quick a.call span:last-child{color:var(--on-ink-2)}
+.quick a.call b{font-family:var(--sans);font-size:22px;letter-spacing:.03em}
+.num{font-variant-numeric:tabular-nums}
+/* 線上提問 */
+.qa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
+@media (max-width:860px){.qa{grid-template-columns:1fr}}
+.qa-list{display:grid;gap:10px}
+.qa-list details{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.qa-list summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center;padding:16px 20px;min-height:44px}
+.qa-list summary::-webkit-details-marker{display:none}
+.qa-list summary .q{font-family:var(--latin);font-style:italic;font-size:22px;line-height:1;color:var(--accent);flex:none}
+.qa-list summary .t{flex:1;font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.6}
+.qa-list summary::after{content:"+";font-size:20px;color:var(--accent);flex:none}
+.qa-list details[open] summary::after{content:"−"}
+.qa-list .a{padding:0 20px 18px 50px;font-size:15px;color:var(--ink-2)}
+.qa-form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;gap:16px}
+.qa-form h3{font-size:20px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.fld input,.fld textarea{font:inherit;font-weight:400;font-size:15px;border:1px solid var(--line-2);border-radius:8px;padding:12px 14px;background:var(--paper);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.chips legend{font-size:14px;font-weight:500;margin-bottom:6px;padding:0}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips label>span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;border:1px solid var(--line-2);background:var(--paper)}
+.chips input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.consent{display:flex;gap:10px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.consent input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--accent)}
+.qa-form button{font:inherit;cursor:pointer;justify-content:center}
+.qa-form .hp{position:absolute;left:-9999px}
+.qa-done{text-align:center;padding:32px 8px}
+.qa-msg{font-size:14px;color:var(--accent-ink)}
+/* 門診與交通 */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media (max-width:860px){.visit{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.slot{display:inline-block;padding:3px 10px;border-radius:6px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;white-space:nowrap}
+.slot.eve{background:var(--accent-soft);color:var(--accent-ink)}
+.callbox{display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--paper);border-radius:10px;padding:20px 24px;text-decoration:none}
+.callbox .ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--paper)}
+.callbox small{display:block;font-size:13.5px;color:var(--on-ink-2)}
+.callbox b{font-size:26px;letter-spacing:.03em}
+.linkbox{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none}
+.linkbox small{display:block;font-size:13.5px;color:var(--muted)}
+.mapbox{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mapbox .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.mapbox .head div{flex:1 1 320px}
+.mapbox .head h3{font-size:19px}
+.mapbox .head p{font-size:14px;color:var(--muted);margin-top:4px}
+.mapbox iframe{display:block;width:100%;height:400px;border:0}
