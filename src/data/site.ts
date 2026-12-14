@@ -37,7 +37,7 @@ export const SITE = {
   },
   // 線上提問表單：到 formspree.io 用你的信箱建立表單後，把它給的網址貼在這裡
   // 例如 'https://formspree.io/f/abcdwxyz'。留空時，表單會顯示「即將開放」。
-  qaEndpoint: '',
+  qaEndpoint: 'https://formspree.io/f/mdezgqyp',
 };
 
 export const NAV = [
