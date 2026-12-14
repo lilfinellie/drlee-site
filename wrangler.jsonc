@@ -1,0 +1,13 @@
+// Cloudflare Workers 設定：這是純靜態網站，直接上傳 Astro 建置好的 dist 資料夾。
+// 有這個檔案，Cloudflare 就不會再自動改寫專案設定。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "drlee-site",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {}
+}
