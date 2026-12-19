@@ -14,25 +14,60 @@ const path = Astro.url.pathname;
 const canonical = new URL(path, SITE.url).href;
 const fullTitle = path === '/' ? title : `${title}｜李瑤琳醫師`;
 
+const address = {
+  '@type': 'PostalAddress',
+  streetAddress: '中華路901號',
+  addressLocality: '永康區',
+  addressRegion: '台南市',
+  postalCode: '710',
+  addressCountry: 'TW',
+};
 const physician = {
   '@context': 'https://schema.org',
   '@type': 'Physician',
+  '@id': `${SITE.url}/#physician`,
   name: `${SITE.doctor.zh} 醫師`,
-  alternateName: `Dr. ${SITE.doctor.en}`,
+  alternateName: [SITE.doctor.zh, `Dr. ${SITE.doctor.en}`, `${SITE.doctor.en}, MD`],
   url: SITE.url,
   image: new URL('/images/dr-lee.jpg', SITE.url).href,
-  medicalSpecialty: ['Neurosurgery', 'Endocrine'],
-  knowsAbout: ['腦下垂體腫瘤', '經鼻內視鏡手術', '顱底手術', '頸椎手術', '腰椎手術', '微創脊椎手術', '神經外傷'],
-  sameAs: [SITE.doctor.orcid],
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '中華路901號',
-    addressLocality: '永康區',
-    addressRegion: '台南市',
-    addressCountry: 'TW',
-  },
+  description: `${SITE.hospital.name.split(' ')[0]}${SITE.hospital.dept}主治醫師，專注腦下垂體腫瘤、經鼻內視鏡顱底手術，以及頸椎、腰椎手術。門診：週二上午、週二下午、週三夜診（單數週），${SITE.hospital.name}${SITE.rooms.building}。`,
+  medicalSpecialty: ['Neurologic', 'Surgical'],
+  knowsAbout: [
+    '腦下垂體腫瘤', '經鼻內視鏡手術', '內視鏡顱底手術', '肢端肥大症', '泌乳激素瘤', '庫欣氏病', '顱咽管瘤',
+    '頸椎手術', '腰椎手術', '微創脊椎手術', '神經外傷', '慢性硬腦膜下血腫',
+    'Pituitary adenoma', 'Endoscopic endonasal skull base surgery',
+  ],
+  availableService: [
+    '經鼻內視鏡腦下垂體腫瘤切除手術',
+    '擴大經鼻內視鏡顱底手術',
+    '前位頸椎椎間盤切除與融合手術（ACDF）',
+    '經椎間孔腰椎椎間融合手術（TLIF／MIS-TLIF）',
+    '微創腰椎減壓手術',
+  ].map((name) => ({ '@type': 'MedicalProcedure', name })),
+  telephone: SITE.phone.tel,
+  address,
+  openingHoursSpecification: [
+    ['Tuesday', '08:30', '12:00'],
+    ['Tuesday', '13:30', '17:00'],
+    ['Wednesday', '17:30', '20:00'], // 週三夜診（單數週）
+  ].map(([day, opens, closes]) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${day}`,
+    opens,
+    closes,
+  })),
+  isAcceptingNewPatients: true,
+  memberOf: { '@type': 'MedicalOrganization', name: '台灣腦下垂體學會' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: '國防醫學院' },
+  sameAs: [SITE.doctor.orcid, SITE.hospital.deptUrl],
   subjectOf: PRESS.map((p) => ({ '@type': 'NewsArticle', headline: p.title, url: p.url, publisher: { '@type': 'Organization', name: p.outlet } })),
-  hospitalAffiliation: { '@type': 'Hospital', name: '奇美醫學中心', url: 'https://www.chimei.org.tw/' },
+  hospitalAffiliation: {
+    '@type': 'Hospital',
+    name: SITE.hospital.name,
+    alternateName: 'Chi Mei Medical Center',
+    url: 'https://www.chimei.org.tw/',
+    address,
+  },
 };
 ---
 <!doctype html>
