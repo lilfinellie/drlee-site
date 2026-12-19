@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import DocPage from '../../components/DocPage.astro';
+import { SITE } from '../../data/site';
+
+const title = '2026 台灣神經外科醫學會年會心得：腦腫瘤、脊椎新知，與女性神經外科醫師座談';
+const description = '李瑤琳醫師參加 2026 台灣神經外科醫學會年會，整理腦腫瘤與脊椎議程的重點，分享女性神經外科醫師座談（TWINS）的心得，以及為什麼治療神經外科疾病時，也要一起照顧病人的其他慢性病。';
+const toc = [
+  { id: 'why', label: '為什麼每年都要去年會' },
+  { id: 'tumor', label: '腦腫瘤：不只是把腫瘤拿乾淨' },
+  { id: 'spine', label: '脊椎：手術之前，先看整個人' },
+  { id: 'twins', label: '女性神經外科醫師座談' },
+  { id: 'whole', label: '回到門診：把你當成一個完整的人來照顧' },
+];
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  image: [
+    new URL('/images/events/2026-tns-annual-meeting.jpg', SITE.url).href,
+    new URL('/images/events/2026-tns-twins.jpg', SITE.url).href,
+  ],
+  datePublished: '2026-12-19',
+  inLanguage: 'zh-Hant-TW',
+  author: { '@id': `${SITE.url}/#physician` },
+  about: { '@type': 'Event', name: '2026 Annual Meeting of Taiwan Neurosurgical Society', location: { '@type': 'Place', name: '高雄' } },
+};
+---
+<Base title="2026 台灣神經外科醫學會年會心得" description={description} jsonld={[article]}>
+  <DocPage
+    eyebrow="Meeting Notes"
+    title={title}
+    lede="每年年底，台灣的神經外科醫師會聚在一起交流這一年的新技術與新觀念。今年我在高雄參加年會，主要聽了腦腫瘤與脊椎的議程，也參加了女性神經外科醫師的座談。這篇整理我帶回門診的幾個重點。"
+    toc={toc}
+    related={['/pituitary/', '/cervical-spine/', '/low-back-pain/']}
+    updated="2026 年 12 月"
+  >
+    <figure class="fig">
+      <img src="/images/events/2026-tns-annual-meeting.jpg" alt="李瑤琳醫師在 2026 台灣神經外科醫學會年會主視覺前" width="1600" height="900" loading="eager" />
+      <figcaption>2026 台灣神經外科醫學會年會，主題是「Together, We Sail — Mapping Future of Neurosurgery」。</figcaption>
+    </figure>
+
+    <h2 id="why">為什麼每年都要去年會</h2>
+    <p>神經外科的進步很快，手術器械、影像、導航和藥物，每隔幾年就會改變我們處理同一種疾病的方式。年會是全台灣神經外科醫師交流的地方，大家把這一年的成果、困難的病例和新的做法拿出來討論。</p>
+    <p>對我來說，去年會最重要的不是聽到最新的名詞，而是確認：我在門診給病人的建議，跟得上目前最好的照護方式。</p>
+
+    <h2 id="tumor">腦腫瘤：不只是把腫瘤拿乾淨</h2>
+    <p>腦腫瘤的議程裡，大家反覆提到的是「在安全的範圍內，盡量把腫瘤拿乾淨」。這句話聽起來簡單，背後需要很多準備：術前的影像判讀、術中導航與內視鏡，以及和放射腫瘤科、腫瘤內科、病理科一起決定術後還需要哪些治療。</p>
+    <p>腦下垂體與顱底腫瘤也是一樣。腫瘤拿掉之後，荷爾蒙、視力和鼻腔的恢復，都需要長期追蹤。手術只是治療的一段，不是全部。</p>
+
+    <h2 id="spine">脊椎：手術之前，先看整個人</h2>
+    <p>脊椎的議程裡，微創手術仍是重點，但我印象更深的是大家越來越重視「手術前的整體評估」。台灣的脊椎手術病人越來越多是長輩，常常同時有骨質疏鬆、糖尿病、心臟病，或正在吃抗凝血藥物。</p>
+    <p>同樣是椎管狹窄，一位骨頭健康的五十歲病人，和一位骨質疏鬆、血糖控制不好的八十歲長輩，適合的手術方式和時機可能完全不同。選對手術，和把手術做好一樣重要。</p>
+
+    <h2 id="twins">女性神經外科醫師座談</h2>
+    <figure class="fig">
+      <img src="/images/events/2026-tns-twins.jpg" alt="Taiwan Women in Neurosurgery（TWINS）女性神經外科醫師座談會合影" width="1600" height="900" loading="lazy" />
+      <figcaption>Taiwan Women in Neurosurgery（TWINS）座談，主題是 Career, Family, and Well-being。</figcaption>
+    </figure>
+    <p>今年大會有一場特別的座談：Taiwan Women in Neurosurgery（TWINS），女性神經外科醫師座談會，主題是「職涯、家庭與身心健康」。</p>
+    <p>很多人以為神經外科只有男醫師。其實台灣已經有不少女性神經外科醫師，在各家醫院負責腦瘤、脊椎、腦血管、外傷與兒童神經外科的手術。只是比起其他科別，我們仍然是少數。</p>
+    <p>座談裡大家分享的經驗很相似：這條路需要對手術技術的堅持，也需要長時間累積的專業。我們和所有神經外科醫師一樣，在手術室裡面對同樣的挑戰，用同樣的標準要求自己。能和這麼多一起走在這條路上的女醫師交流，是今年年會很珍貴的時刻。</p>
+
+    <h2 id="whole">回到門診：把你當成一個完整的人來照顧</h2>
+    <p>從年會回來，我最想跟病人分享的是：你來看神經外科，不只是一顆腫瘤或一節壓到神經的脊椎。</p>
+    <p>很多病人同時有高血壓、糖尿病、心臟病、腎臟病或骨質疏鬆，也在吃好幾種藥。這些都會影響手術風險、麻醉安全、傷口癒合和術後恢復。所以在決定治療之前，我會一起看你的整體狀況，必要時和心臟科、新陳代謝科、內分泌科、復健科等團隊一起討論，讓手術在最安全的時機進行，術後也有人一起照顧。</p>
+    <div class="callout"><p><strong>來門診時，請帶上目前所有的用藥清單</strong>，包括抗凝血藥、降血糖藥、類固醇與保健食品。這能幫助我更完整地評估，也讓你少跑幾趟。</p></div>
+  </DocPage>
+</Base>

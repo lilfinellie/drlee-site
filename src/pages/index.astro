@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { PRESS } from '../data/press';
+import { EVENTS } from '../data/events';
+import { ARTICLES } from '../data/articles';
 import { SITE } from '../data/site';
 import { QA } from '../data/qa';
 const mapQ = encodeURIComponent(SITE.map.query);
@@ -98,6 +100,8 @@ const mapQ = encodeURIComponent(SITE.map.query);
       <a href="/minimally-invasive/"><b>微創手術與設備</b><span>腕隧道內視鏡、導航、3D 內視鏡</span></a>
       <a href="/trauma/"><b>腦出血與外傷</b><span>血塊抽吸、頭部與脊椎外傷</span></a>
       <a href="/faq/"><b>門診常見問題</b><span>掛號、第二意見、外地病人</span></a>
+      <a href="/articles/"><b>衛教文章</b><span>從門診真正被問過的問題出發</span></a>
+      <a href="/events/"><b>活動與演講</b><span>學術年會、受邀演講、衛教講座</span></a>
     </div>
   </div>
 </section>
@@ -311,6 +315,15 @@ const mapQ = encodeURIComponent(SITE.map.query);
         <div><span>Cert.</span><p class="zh">中華民國神經外科專科醫師（奇美醫院住院醫師訓練）</p><p class="en">Board-certified neurosurgeon, Taiwan (residency training at Chi Mei Medical Center)</p></div>
         <div><span>2014</span><p class="zh">國防醫學院 醫學系</p><p class="en">MD, National Defense Medical Center</p></div>
       </div>
+      <div class="recent-ev">
+        <p class="label zh">近期演講與年會</p><p class="label en">Recent talks &amp; meetings</p>
+        <ul>
+          {EVENTS.slice(0, 3).map((e) => (
+            <li><a href={e.link ?? '/events/'}><span class="d">{e.date.replace('-', '/')}</span><span><span class="t">{e.title}</span><span class="k">{e.kind}・{e.event}</span></span></a></li>
+          ))}
+        </ul>
+        <a class="see-all" href="/events/">看全部活動與演講 →</a>
+      </div>
       <div class="press">
         <p class="label zh">媒體報導</p><p class="label en">In the media</p>
         <ul>
@@ -359,10 +372,11 @@ const mapQ = encodeURIComponent(SITE.map.query);
       <p class="en">Each one starts from a question a patient actually asked.</p>
     </div>
     <div class="articles">
-      <a class="article" href="/faq/#incidentaloma"><p class="label zh">偶發瘤</p><p class="label en">Incidentaloma</p><h3 class="zh">健檢 MRI 說腦下垂體有個小東西，我需要開刀嗎？</h3><h3 class="en">My MRI found a small pituitary lesion. Do I need surgery?</h3><p class="zh">大小、荷爾蒙、視野，三個數字決定下一步。</p><p class="en">Size, hormones and vision decide the next step.</p><p class="more zh">閱讀解答 →</p><p class="more en">Read the answer →</p></a>
-      <a class="article" href="/faq/#prolactin"><p class="label zh">泌乳激素</p><p class="label en">Prolactin</p><h3 class="zh">泌乳激素偏高，一定是腫瘤嗎？</h3><h3 class="en">High prolactin: is it always a tumour?</h3><p class="zh">藥物、壓力、甲狀腺都可能讓數字升高。</p><p class="en">Medication, stress and the thyroid can all raise it.</p><p class="more zh">閱讀解答 →</p><p class="more en">Read the answer →</p></a>
-      <a class="article" href="/faq/#nose-smell"><p class="label zh">手術</p><p class="label en">Surgery</p><h3 class="zh">經鼻內視鏡手術後，鼻子會變形嗎？嗅覺會不見嗎？</h3><h3 class="en">Will endoscopic surgery change my nose or sense of smell?</h3><p class="zh">術後恢復期間會發生什麼，一次說清楚。</p><p class="en">What recovery actually looks like, step by step.</p><p class="more zh">閱讀解答 →</p><p class="more en">Read the answer →</p></a>
+      {ARTICLES.slice(0, 3).map((a) => (
+        <a class="article" href={a.href}><p class="label">{a.topic}{a.isNew && <span class="new">NEW</span>}</p><h3>{a.title}</h3><p>{a.summary}</p><p class="more">閱讀全文 →</p></a>
+      ))}
     </div>
+    <a class="see-all" href="/articles/">看全部衛教文章 →</a>
   </div>
 </section>
 

@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EVENTS } from '../../data/events';
+
+const byYear = EVENTS.reduce<Record<string, typeof EVENTS>>((acc, e) => {
+  const y = e.date.slice(0, 4);
+  (acc[y] ||= []).push(e);
+  return acc;
+}, {});
+const years = Object.keys(byYear).sort((a, b) => b.localeCompare(a));
+const fmt = (d: string) => d.slice(5).replace('-', '/').replace(/^0/, '') + (d.length === 7 ? ' 月' : '');
+const kinds = [...new Set(EVENTS.map((e) => e.kind))];
+---
+<Base
+  title="活動與演講｜學術年會、演講與衛教講座"
+  description="李瑤琳醫師近期參與的神經外科與腦下垂體學術年會、受邀演講與民眾衛教講座，以及相關的衛教文章。"
+>
+  <div class="wrap">
+    <p class="crumbs"><a href="/">首頁</a> ／ 活動與演講</p>
+    <div class="page-hero">
+      <p class="eyebrow">Talks &amp; Meetings</p>
+      <h1>活動與演講</h1>
+      <p class="lede">我持續參加國內外神經外科與腦下垂體的學術會議，把新的技術與照護觀念帶回門診；也會到社區與醫院分享衛教，讓更多人認識腦下垂體與脊椎的問題。</p>
+    </div>
+
+    <div class="ev-filter" role="group" aria-label="依類型篩選">
+      <button type="button" aria-pressed="true" data-k="all">全部</button>
+      {kinds.map((k) => <button type="button" aria-pressed="false" data-k={k}>{k}</button>)}
+    </div>
+
+    {years.map((y) => (
+      <section class="ev-year" aria-labelledby={`y${y}`}>
+        <h2 id={`y${y}`} class="ev-y">{y}</h2>
+        <ol class="ev-list">
+          {byYear[y].map((e) => (
+            <li class="ev" data-k={e.kind}>
+              <p class="ev-date">{fmt(e.date)}</p>
+              <div class="ev-body">
+                <p class="ev-kind">{e.kind}</p>
+                {e.image && <a class="ev-img" href={e.link ?? '#'}><img src={e.image} alt="" width="1600" height="900" loading="lazy" /></a>}
+                <h3>{e.link ? <a href={e.link}>{e.title}</a> : e.title}</h3>
+                <p class="ev-meta">{e.event}・{e.place}</p>
+                {e.note && <p class="ev-note">{e.note}</p>}
+                {e.link && <a class="ev-link" href={e.link}>{e.linkLabel ?? '相關連結'} →</a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <p class="ev-foot">想邀請我演講或舉辦衛教講座？歡迎透過<a href="/#qa">線上提問</a>留言，類別選「其他」。</p>
+  </div>
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.ev-filter button');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const k = b.dataset.k;
+      document.querySelectorAll<HTMLElement>('.ev').forEach((li) => { li.hidden = k !== 'all' && li.dataset.k !== k; });
+      document.querySelectorAll<HTMLElement>('.ev-year').forEach((s) => { s.hidden = !s.querySelector('.ev:not([hidden])'); });
+    }));
+  </script>
+</Base>

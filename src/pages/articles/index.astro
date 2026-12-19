@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ARTICLES } from '../../data/articles';
+const topics = [...new Set(ARTICLES.map((a) => a.topic))];
+---
+<Base
+  title="衛教文章｜腦下垂體、脊椎與手術常見問題"
+  description="李瑤琳醫師撰寫的衛教文章，從病人在門診真正問過的問題出發，整理腦下垂體腫瘤、肢端肥大症、脊椎手術與術後照顧的重點。"
+>
+  <div class="wrap">
+    <p class="crumbs"><a href="/">首頁</a> ／ 衛教文章</p>
+    <div class="page-hero">
+      <p class="eyebrow">Articles</p>
+      <h1>衛教文章</h1>
+      <p class="lede">每一篇都從病人真正問過的問題出發。看診前先讀一讀，門診時就能把時間留給你最想問的事。</p>
+    </div>
+
+    <div class="ev-filter" role="group" aria-label="依主題篩選">
+      <button type="button" aria-pressed="true" data-k="all">全部</button>
+      {topics.map((t) => <button type="button" aria-pressed="false" data-k={t}>{t}</button>)}
+    </div>
+
+    <div class="articles art-all">
+      {ARTICLES.map((a) => (
+        <a class="article" href={a.href} data-k={a.topic}>
+          <p class="label">{a.topic}{a.isNew && <span class="new">NEW</span>}</p>
+          <h3>{a.title}</h3>
+          <p>{a.summary}</p>
+          <p class="more">閱讀全文 →</p>
+        </a>
+      ))}
+    </div>
+  </div>
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.ev-filter button');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const k = b.dataset.k;
+      document.querySelectorAll<HTMLElement>('.art-all .article').forEach((a) => { a.hidden = k !== 'all' && a.dataset.k !== k; });
+    }));
+  </script>
+</Base>

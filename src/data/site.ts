@@ -48,4 +48,6 @@ export const NAV = [
   { href: '/minimally-invasive/', label: '微創手術與設備' },
   { href: '/trauma/', label: '腦出血與外傷' },
   { href: '/faq/', label: '門診常見問題' },
+  { href: '/articles/', label: '衛教文章' },
+  { href: '/events/', label: '活動與演講' },
 ];
